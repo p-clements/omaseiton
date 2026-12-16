@@ -167,7 +167,7 @@ node tests/layout.test.js          # row, move and key logic (no Quickshell need
 bash tests/layout-script.test.sh   # save / restore / defaults, against throwaway files
 bash tests/update-script.test.sh   # update summaries and safety, against throwaway git repos
 node tests/mutation.test.js        # breaks the code on purpose; the tests must notice every break
-bash tests/marketplace.sh          # the marketplace's own manifest and security checks (needs network)
+bash tests/marketplace.sh          # the marketplace's manifest, compatibility and security checks (needs network)
 omarchy plugin validate .          # Omarchy's manifest check
 ```
 

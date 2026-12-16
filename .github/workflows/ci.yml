@@ -53,5 +53,5 @@ jobs:
       - name: Formatting
         run: npx --yes prettier@3.9.10 --check .
 
-      - name: Marketplace manifest rules and security baseline (the marketplace's own code, pinned)
+      - name: Marketplace manifest, compatibility and security checks (pinned)
         run: bash tests/marketplace.sh

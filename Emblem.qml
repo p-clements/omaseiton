@@ -1,12 +1,12 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 // A small-size counterpart to the artwork: an open circle and three tidy lanes.
 // Geometry is drawn at 24 units, then scaled to the shell's optical icon canvas.
 Canvas {
   id: icon
-  property color foreground: Color.bar.text
-  property color accent: Color.accent
+  property color foreground: Commons.Color.bar.text
+  property color accent: Commons.Color.accent
   onForegroundChanged: requestPaint()
   onAccentChanged: requestPaint()
   onWidthChanged: requestPaint()

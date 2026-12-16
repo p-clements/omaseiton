@@ -2,7 +2,8 @@
 // marketplace's source code (not a copy of its rules), so what passes here is what
 // their automation will see:
 //   1. validateManifest(manifest, { community: true })
-//   2. the static security baseline over the tracked files. Anything other than
+//   2. Omarchy compatibility over the runtime QML files.
+//   3. the static security baseline over the tracked files. Anything other than
 //      outcome "passed" with no capabilities means the listing would not get the
 //      automatic "Verified" status.
 //
@@ -21,6 +22,7 @@ const load = (name) => import(pathToFileURL(join(scriptsDir, name)).href)
 const catalog = await load("build-catalog.mjs")
 const analysis = await load("security-baseline-analysis.mjs")
 const scope = await load("security-baseline-scope.mjs")
+const compat = await load("../site/assets/js/compat-check.js")
 
 let failed = false
 const fail = (message) => {
@@ -37,13 +39,26 @@ try {
   fail("manifest rejected: " + (error.code || "") + " " + error.message)
 }
 
-// 2. security baseline over the files the marketplace would scan: tracked files only
+// Both scans use tracked files, as the marketplace does.
 const listing = execFileSync("git", ["ls-files", "-s"], { cwd: repoDir, encoding: "utf8" }).trim().split("\n")
 const entries = listing.map((line) => {
   const [meta, path] = line.split("\t")
   return { path, mode: meta.split(" ")[0] }
 })
 const forced = new Set(Object.values(manifest.entryPoints || {}))
+const qmlFiles = entries
+  .filter(({ path }) => path.endsWith(".qml") && !compat.isExcludedCompatQmlPath(path, forced))
+  .map(({ path }) => ({ path, content: readFileSync(join(repoDir, path), "utf8") }))
+const compatChecks = compat.checkQmlCompatibility(qmlFiles, manifest)
+for (const check of compatChecks) {
+  if (check.severity === "error") fail(check.title + ": " + check.detail)
+  else console.log("compatibility warning: " + check.title)
+}
+if (!compatChecks.some((check) => check.severity === "error")) {
+  console.log("Omarchy compatibility: passed")
+}
+
+// 3. security baseline over the files the marketplace would scan
 const excludedDirs = new Set([".github", "coverage", "docs", "fixtures", "node_modules", "spec", "specs", "test", "tests"])
 const selected = entries.filter((entry) => {
   const parts = entry.path.toLowerCase().split("/")

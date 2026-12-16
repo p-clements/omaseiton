@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Layout.js" as Layout
 
 // The Omaseiton dropdown: a small tree. Each lane (Left / Center / Right) is a
@@ -21,7 +22,7 @@ import "Layout.js" as Layout
 Item {
   id: root
 
-  property QtObject bar: null
+  property bool vertical: false
   property string selfId: ""
   property string stateDir: ""
   property string reopenFlag: ""
@@ -30,9 +31,8 @@ Item {
   signal closeRequested()
 
   readonly property Item focusItem: keys
-  readonly property color fg: Color.popups.text
+  readonly property color fg: Commons.Color.popups.text
   readonly property color dim: Qt.darker(fg, 1.55)
-  readonly property bool vertical: bar ? bar.vertical : false
   readonly property var laneKeys: Layout.SECTIONS
   readonly property var laneLetters: vertical ? ["S", "C", "E"] : ["L", "C", "R"]
 
@@ -437,10 +437,10 @@ Item {
       anchors.fill: parent
       radius: Style.cornerRadius
       color: chip.current
-        ? Style.selectedFillFor(root.fg, Color.accent)
-        : (chipMouse.containsMouse && chip.enabled ? Style.hoverFillFor(root.fg, Color.accent) : "transparent")
+        ? Style.selectedFillFor(root.fg, Commons.Color.accent)
+        : (chipMouse.containsMouse && chip.enabled ? Style.hoverFillFor(root.fg, Commons.Color.accent) : "transparent")
       border.width: chip.current ? 1 : 0
-      border.color: Color.accent
+      border.color: Commons.Color.accent
       Behavior on color { ColorAnimation { duration: 60 } }
     }
     Text {
@@ -448,7 +448,7 @@ Item {
       anchors.centerIn: parent
       text: chip.label
       textFormat: Text.PlainText
-      color: chip.urgent ? Color.urgent : (chip.current ? Color.accent : root.fg)
+      color: chip.urgent ? Commons.Color.urgent : (chip.current ? Commons.Color.accent : root.fg)
       font.family: Style.font.family
       font.pixelSize: Style.font.caption
       font.bold: chip.current
@@ -570,7 +570,7 @@ Item {
           Emblem {
             width: Style.font.display
             height: width
-            foreground: Color.accent
+            foreground: Commons.Color.accent
           }
         }
       }
@@ -598,7 +598,7 @@ Item {
           textFormat: Text.PlainText
           elide: Text.ElideRight
           text: root.statusText !== "" ? root.statusText : Layout.hintFor(root.rows[root.cursor] || null, root.armedSlot !== "")
-          color: root.statusText !== "" ? Color.urgent : Color.accent
+          color: root.statusText !== "" ? Commons.Color.urgent : Commons.Color.accent
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
         }

@@ -11,7 +11,7 @@
 set -euo pipefail
 
 MARKETPLACE_REPO="https://github.com/omacom/omarchy-plugin-marketplace.git"
-MARKETPLACE_SHA="5df900b5f148cf74817e3f797ab2746e468ed60e"
+MARKETPLACE_SHA="c22feb33d091ff2aa90583e286d195c1f0144edb"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 

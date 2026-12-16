@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 BarWidget {
   id: root
@@ -79,7 +80,7 @@ BarWidget {
     owner: root
     open: root.opened
     padding: 12
-    borderSpec: Border.flat(Color.accent, 2)
+    borderSpec: Border.flat(Commons.Color.accent, 2)
     contentWidth: 372
     contentHeight: 480
     focusTarget: content.item ? content.item.focusItem : null
@@ -90,7 +91,7 @@ BarWidget {
       focus: true
       active: root.opened
       sourceComponent: Deck {
-        bar: root.bar
+        vertical: root.vertical
         selfId: root.moduleName
         stateDir: root.stateDir
         reopenFlag: root.reopenFlag
